@@ -2,6 +2,7 @@ name: inference-control
 version: 1.0.0
 manifest_version: 2
 api_version: 1
+kind: standalone
 description: >-
   Let the agent choose its own reasoning effort and sampling parameters at
   runtime, set them per delegated subagent, and take them from skill
@@ -9,6 +10,11 @@ description: >-
   in use instead of assumed. Replaces the reasoning-control plugin.
 author: "@olivcnleo"
 license: MIT
+homepage: https://github.com/m155ingN0/hermes-inference-control
+platforms:
+  - linux
+  - macos
+  - windows
 tags: [reasoning, sampling, temperature, delegation, subagents, skills, cost-control]
 provides_tools:
   - set_reasoning_effort
