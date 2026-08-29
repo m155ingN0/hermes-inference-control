@@ -1,0 +1,78 @@
+name: inference-control
+version: 1.0.0
+manifest_version: 2
+api_version: 1
+description: >-
+  Let the agent choose its own reasoning effort and sampling parameters at
+  runtime, set them per delegated subagent, and take them from skill
+  frontmatter — with the selectable levels and knobs detected from the backend
+  in use instead of assumed. Replaces the reasoning-control plugin.
+author: "@olivcnleo"
+license: MIT
+tags: [reasoning, sampling, temperature, delegation, subagents, skills, cost-control]
+provides_tools:
+  - set_reasoning_effort
+  - set_sampling
+  - inference_status
+provides_hooks:
+  - pre_tool_call
+  - post_tool_call
+  - post_llm_call
+  - on_session_end
+config_schema:
+  max_level:
+    type: str
+    default: "max"
+    description: "Ceiling for any reasoning level the agent, a skill, or a delegation may request."
+  min_level:
+    type: str
+    default: "none"
+    description: "Floor for any requested reasoning level."
+  default_children_effort:
+    type: str
+    default: ""
+    description: "Default reasoning effort for delegated subagents; empty inherits Hermes' resolution."
+  supported_levels:
+    type: list
+    default: []
+    description: "Explicit list of reasoning levels this backend accepts; empty means auto-detect."
+  allowed_params:
+    type: list
+    default: []
+    description: "Restrict which sampling knobs the agent may touch; empty means every detected knob."
+  presets:
+    type: dict
+    default: {}
+    description: "Extra named sampling presets, merged over the built-in ones."
+  default_children_sampling:
+    type: dict
+    default: {}
+    description: "Sampling parameters delegated subagents start with."
+  supported_params:
+    type: list
+    default: []
+    description: "Explicit list of sampling knobs this backend accepts; empty means auto-detect."
+  probe_props:
+    type: bool
+    default: true
+    description: "Read the served model's chat template and sampler defaults from a llama.cpp-style /props."
+  apply_skill_policy:
+    type: bool
+    default: true
+    description: "Honor metadata.hermes.reasoning / .sampling in skill frontmatter when a skill is loaded."
+  extend_delegate_schema:
+    type: bool
+    default: true
+    description: "Expose reasoning_effort and sampling as delegate_task parameters (top level and per task)."
+  announce_in_system_prompt:
+    type: bool
+    default: true
+    description: "Tell the model in the system prompt that it can tune itself."
+  keep_tools_visible:
+    type: bool
+    default: true
+    description: "Keep the three tools directly callable instead of behind tool_search."
+  restore_after_turn:
+    type: bool
+    default: false
+    description: "Restore the configured baselines at the end of every turn."
