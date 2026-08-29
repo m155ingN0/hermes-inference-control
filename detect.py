@@ -192,8 +192,13 @@ def _levels_from_provider_profile(provider: str):
         return None
     for attr in ("supported_reasoning_efforts", "reasoning_efforts"):
         declared = getattr(profile, attr, None)
-        if declared:
-            return tuple(declared), attr
+        try:
+            if callable(declared):
+                declared = declared()
+            if declared:
+                return tuple(declared), attr
+        except Exception:
+            continue
     return None
 
 
